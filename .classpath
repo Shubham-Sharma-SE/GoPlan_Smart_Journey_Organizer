@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="src" path="Travel_Planner(Java)/backend/src"/>
+	<classpathentry kind="lib" path="Travel_Planner(Java)/backend/lib/mysql-connector-j-8.0.33.jar"/>
+	<classpathentry kind="lib" path="Travel_Planner(Java)/backend/lib/mysql-connector-j-26.10.0.jar"/>
+	<classpathentry kind="output" path="Travel_Planner(Java)/backend/bin"/>
+</classpath>

@@ -26,22 +26,24 @@ public class WebServer {
     private static final DestinationDAO destinationDAO = new DestinationDAO();
 
     private static File resolveWebRoot() {
-        File projectRoot = new File("frontend");
-        if (projectRoot.isDirectory()) {
-            return projectRoot;
+        File[] candidates = {
+            new File("frontend"),
+            new File("../frontend"),
+            new File("Travel_Planner(Java)/frontend"),
+            new File("../Travel_Planner(Java)/frontend"),
+            new File("Travel_Planner(Java)/Travel_Planner(Java)/frontend")
+        };
+        for (File candidate : candidates) {
+            if (candidate.isDirectory() && new File(candidate, "index.html").exists()) {
+                return candidate;
+            }
         }
-
-        File parentRoot = new File("../frontend");
-        if (parentRoot.isDirectory()) {
-            return parentRoot;
-        }
-
-        return projectRoot;
+        return new File("frontend");
     }
 
     public static void main(String[] args) {
         System.out.println("============================================================================");
-        System.out.println("         BHARAT YATRA – INTERACTIVE WEB APPLICATION SERVER                  ");
+        System.out.println("         GOPLAN – SMART JOURNEY ORGANIZER WEB SERVER                        ");
         System.out.println("============================================================================");
 
         try {
